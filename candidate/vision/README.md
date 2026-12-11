@@ -1,7 +1,7 @@
 # PROJECT ATLAS — Level 3: Live Prompt-Driven Object Segmentation & Localization
 
 ## Overview
-A CPU-only computer vision pipeline that decouples slow plain-English VLM/LLM semantic grounding from a fast local segmentation and optical-flow tracking loop, sustaining **142.07 FPS** at **640×480** on CPU.
+A CPU-only computer vision pipeline that decouples slow plain-English VLM/LLM semantic grounding from a fast local segmentation and optical-flow tracking loop, sustaining **88.31 FPS** (3-run median) at **640×480** on CPU.
 
 ## Setup (Windows PowerShell)
 ```powershell
@@ -36,4 +36,4 @@ python candidate/vision/runner.py --prompt "the person holding a backpack" --liv
 python -m pytest candidate/vision/tests -v
 python candidate/vision/benchmark.py
 ```
-Measured CPU performance (`640×480`, 120 frames): **142.07 sustained FPS**, `7.028 ms` avg latency, `15.798 ms` p95 latency (`candidate/vision/out/benchmark.json`).
+Measured CPU performance (`640×480`, 120 frames, 3-run median): **88.31 sustained FPS**, `11.303 ms` avg latency, `24.774 ms` p95 latency (`candidate/vision/out/benchmark.json`).

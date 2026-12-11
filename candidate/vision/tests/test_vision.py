@@ -7,7 +7,6 @@ Automated pytest suite for Level 3:
 
 from __future__ import annotations
 
-import math
 from pathlib import Path
 import sys
 import time

@@ -8,7 +8,6 @@ High-FPS local pixel-level segmentation and optical-flow mask propagation.
 from __future__ import annotations
 
 import math
-from typing import Any
 
 import cv2
 import numpy as np
