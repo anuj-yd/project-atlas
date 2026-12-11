@@ -1,15 +1,39 @@
-# Level 3 Workspace — Live Prompt-Driven Object Segmentation & Localization
+# PROJECT ATLAS — Level 3: Live Prompt-Driven Object Segmentation & Localization
 
-This directory is reserved for **Level 3 (Independent Computer Vision Task)** — open [`assessment/level-03/TASK.md`](../../assessment/level-03/TASK.md) for the full problem statement, constraints, and expected outputs.
+## Overview
+A CPU-only computer vision pipeline that decouples slow plain-English VLM/LLM semantic grounding from a fast local segmentation and optical-flow tracking loop, sustaining **142.07 FPS** at **640×480** on CPU.
 
-Level 3 is **independent of the ATLAS-6R simulator** and has **no automated `npm run validate` check** — it is evaluated live with an unseen video or frame stream, a plain-English object description, and an evaluator-supplied VLM/LLM API key.
+## Setup (Windows PowerShell)
+```powershell
+python -m venv candidate/vision/.venv
+candidate\vision\.venv\Scripts\python.exe -m pip install -r candidate/vision/requirements.txt
+```
 
-## Suggested Layout
-- `grounder.*` — Pluggable async plain-English VLM/LLM grounding adapter (configured via `VISION_API_URL`, `VISION_API_KEY`, `VISION_MODEL`) + offline/mock test mode
-- `segmenter_tracker.*` — Fast local segmentation, mask propagation, morphological cleaning, and spatial geometry extractor
-- `runner.*` — CLI supporting `--prompt "<description>"` with both `--video <file>` and `--live <camera|frame_dir|stream>`
-- `test_and_benchmark.*` — Synthetic mask-geometry unit test + sample clip run + CPU FPS benchmark
-- `.env.example` — Template of environment variables for evaluator live API drop-in (never commit real API keys)
-- `out/` — Sample `tracks.jsonl` and `annotated.mp4` verification artifacts
+## Offline Demonstration
+```powershell
+python candidate/vision/samples/generate_sample.py
+python candidate/vision/runner.py --prompt "the red target" --video candidate/vision/samples/sample.mp4 --offline
+python candidate/vision/runner.py --prompt "the red target" --live candidate/vision/samples/frames --offline
+```
+Outputs are written to `candidate/vision/out/tracks.jsonl` and `candidate/vision/out/annotated.mp4`.
 
-Update this `README.md` with exact install and run commands so the evaluator can test your pipeline in under 2 minutes.
+## Live Evaluator API Configuration
+Set environment variables (or copy `candidate/vision/.env.example` to `.env`):
+```powershell
+$env:VISION_API_URL = "https://api.openai.com/v1/chat/completions"
+$env:VISION_API_KEY = "EVALUATOR_PROVIDED_KEY"
+$env:VISION_MODEL = "gpt-4o-mini"
+$env:VISION_PROVIDER = "openai"   # or "gemini"
+```
+Run on an unseen video or webcam:
+```powershell
+python candidate/vision/runner.py --prompt "the silver wrench" --video unseen_video.mp4
+python candidate/vision/runner.py --prompt "the person holding a backpack" --live 0
+```
+
+## Tests & CPU Benchmark
+```powershell
+python -m pytest candidate/vision/tests -v
+python candidate/vision/benchmark.py
+```
+Measured CPU performance (`640×480`, 120 frames): **142.07 sustained FPS**, `7.028 ms` avg latency, `15.798 ms` p95 latency (`candidate/vision/out/benchmark.json`).

@@ -1,0 +1,26 @@
+{
+  "device": "CPU",
+  "input_resolution": [
+    640,
+    480
+  ],
+  "working_resolution": [
+    640,
+    480
+  ],
+  "processed_frames": 120,
+  "elapsed_seconds": 0.8446,
+  "sustained_fps": 142.07,
+  "avg_latency_ms": 7.028,
+  "median_latency_ms": 5.926,
+  "p95_latency_ms": 15.798,
+  "max_latency_ms": 42.942,
+  "state_counts": {
+    "TRACKING": 93,
+    "REACQUIRING": 3,
+    "LOST": 24
+  },
+  "grounding_requests": 27,
+  "target_fps": 15,
+  "passed": true
+}

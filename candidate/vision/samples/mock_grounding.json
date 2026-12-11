@@ -1,0 +1,35 @@
+{
+  "responses": [
+    {
+      "frame_idx": 0,
+      "found": true,
+      "bbox_norm": [
+        0.1328,
+        0.3438,
+        0.3047,
+        0.5729
+      ],
+      "confidence": 0.95,
+      "description": "the red target"
+    },
+    {
+      "frame_idx": 65,
+      "found": false,
+      "bbox_norm": null,
+      "confidence": 0.0,
+      "description": "Target absent"
+    },
+    {
+      "frame_idx": 90,
+      "found": true,
+      "bbox_norm": [
+        0.4578,
+        0.2604,
+        0.6297,
+        0.4896
+      ],
+      "confidence": 0.95,
+      "description": "the red target"
+    }
+  ]
+}
