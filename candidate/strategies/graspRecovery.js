@@ -102,7 +102,7 @@ export function graspWithRecovery(tools, planner, objectId, { maxAttempts = 4 } 
     // Descend to grasp height (center of module)
     const graspPose = { position: [ox, oy, oz], yaw };
     const moveRes = moveSafelyToPose(tools, planner, graspPose, {
-      speedScale: 0.45,
+      speedScale: 0.85,
       holdingObject: false,
     });
     if (!moveRes.ok) {

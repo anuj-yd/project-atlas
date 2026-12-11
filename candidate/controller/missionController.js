@@ -39,14 +39,14 @@ export async function runMission(tools, context = {}) {
   const releaseZ = surfaceZ + objHeight / 2 + 0.005;
   const destYaw = 0;
 
-  const approachHeight = 0.14;
+  const approachHeight = 0.09;
 
   // 3. Approach above EM-01
   const approachRes = moveSafelyToPose(
     tools,
     planner,
     { position: [ox, oy, oz + approachHeight], yaw: objYaw },
-    { speedScale: 0.85, holdingObject: false }
+    { speedScale: 1.0, holdingObject: false }
   );
   if (!approachRes.ok) {
     return buildFailure(tools, env, context, approachRes.code, approachRes.message);
@@ -63,7 +63,7 @@ export async function runMission(tools, context = {}) {
     tools,
     planner,
     { position: [ox, oy, oz + approachHeight], yaw: objYaw },
-    { speedScale: 0.65, holdingObject: true }
+    { speedScale: 1.0, holdingObject: true }
   );
   if (!liftRes.ok) {
     return buildFailure(tools, env, context, liftRes.code, liftRes.message);
@@ -74,7 +74,7 @@ export async function runMission(tools, context = {}) {
     tools,
     planner,
     { position: [dx, dy, releaseZ + approachHeight], yaw: destYaw },
-    { speedScale: 0.85, holdingObject: true }
+    { speedScale: 1.0, holdingObject: true }
   );
   if (!transferRes.ok) {
     return buildFailure(tools, env, context, transferRes.code, transferRes.message);
@@ -85,7 +85,7 @@ export async function runMission(tools, context = {}) {
     tools,
     planner,
     { position: [dx, dy, releaseZ], yaw: destYaw },
-    { speedScale: 0.45, holdingObject: true }
+    { speedScale: 0.85, holdingObject: true }
   );
   if (!placeRes.ok) {
     return buildFailure(tools, env, context, placeRes.code, placeRes.message);
@@ -97,17 +97,6 @@ export async function runMission(tools, context = {}) {
     return buildFailure(tools, env, context, openRes.code, openRes.message);
   }
   planner.invalidateCache();
-
-  // 9. Retract slightly above destination
-  const retractRes = moveSafelyToPose(
-    tools,
-    planner,
-    { position: [dx, dy, releaseZ + 0.12], yaw: destYaw },
-    { speedScale: 0.75, holdingObject: false }
-  );
-  if (!retractRes.ok) {
-    return buildFailure(tools, env, context, retractRes.code, retractRes.message);
-  }
 
   const missionStatus = tools.getMissionStatus().data;
   return {
